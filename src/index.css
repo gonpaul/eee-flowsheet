@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #ffffff;
+  --color-bg-dark: #16171d;
+  --color-text: #6b6375;
+  --color-text-dark: #9ca3af;
+  --color-text-heading: #08060d;
+  --color-text-heading-dark: #f3f4f6;
+  --color-border: #e5e4e7;
+  --color-border-dark: #2e303a;
+  --color-accent: #aa3bff;
+  --color-accent-dark: #c084fc;
+  --color-accent-bg: rgba(170, 59, 255, 0.1);
+  --color-accent-bg-dark: rgba(192, 132, 252, 0.15);
+  --color-prereq: #fef08a;
+  --color-prereq-dark: #854d0e;
+  --color-dependent: #93c5fd;
+  --color-dependent-dark: #1e3a5f;
+  --color-elective: #86efac;
+  --color-elective-dark: #166534;
+  --color-elective-bg: rgba(134, 239, 172, 0.15);
+  --color-card: #ffffff;
+  --color-card-dark: #1f2937;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    letter-spacing: 0.18px;
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-color-scheme: dark) {
+   :root {
+      color: var(--color-text-dark);
+      background: var(--color-bg-dark);
+    }
+  }
+
+  body {
+    margin: 0;
+  }
+
+  #root {
+    width: 100%;
+    /* max-width: 1280px; */
+    max-width: 1450px;
+    margin: 0 auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    border-inline: 1px solid var(--color-border);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #root {
+      border-color: var(--color-border-dark);
+    }
+  }
+
+  h1, h2 {
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    color: var(--color-text-heading);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    h1, h2 {
+      color: var(--color-text-heading-dark);
+    }
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    letter-spacing: -0.105rem;
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 1024px) {
+    h1 {
+      font-size: 2.25rem;
+      margin: 1.25rem 0;
+    }
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.18;
+    letter-spacing: -0.015rem;
+    margin: 0 0 0.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+
+  code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background: #f4f3ec;
+    color: var(--color-text-heading);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    code {
+      background: #1f2028;
+      color: var(--color-text-heading-dark);
+    }
+  }
+}
