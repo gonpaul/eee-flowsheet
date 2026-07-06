@@ -117,7 +117,7 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
           return (
             <div key={`mobile-${sem}`} className="border-border dark:border-border-dark/30 rounded-xl overflow-hidden">
               <button
-                className="w-full py-3 flex items-center justify-between bg-card/50 dark:bg-card-dark/50 text-left"
+                className="w-full py-3 px-3 flex items-center justify-between bg-card/50 dark:bg-card-dark/50 text-left"
                 onClick={() => toggleMobileSem(sem)}
               >
                 <div>
@@ -132,13 +132,13 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
                 </svg>
               </button>
               {isOpen && (
-                <div className="border-t border-border pl-3 lg:pl-0 py-2 lg:py-0 dark:border-border-dark/30 divide-y divide-border dark:divide-border-dark/30">
+                <div className="border-t border-border lg:pl-0  dark:border-border-dark/30 divide-y divide-border dark:divide-border-dark/30">
                   {courses.map((course) => {
                     const isElective = !course.isCore;
                     return (
                       <div
                         key={course.id}
-                        className={`lg:pl-0 transition-all duration-150 cursor-pointer ${getCellClass(course.id, isElective)}`}
+                        className={`py-2 px-5 lg:py-0 transition-all duration-150 cursor-pointer ${getCellClass(course.id, isElective)}`}
                         onMouseEnter={() => setHoveredId(course.id)}
                         onMouseLeave={() => setHoveredId(null)}
                         onClick={() => handleClick(course)}
