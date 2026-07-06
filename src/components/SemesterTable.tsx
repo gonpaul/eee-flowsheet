@@ -69,17 +69,17 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
 
   const getCellClass = (courseId: string, isElective: boolean) => {
     if (!hoveredId && !selectedId) {
-      return "border-border/30 dark:border-border-dark/30";
+      return "border-border/60 dark:border-border-dark/50";
     }
     if (courseId === hoveredId) {
       if (isElective) return "border-elective bg-elective-bg shadow-[0_0_0_1px_var(--color-elective)]";
-      return "border-accent bg-accent-bg/30 shadow-[0_0_0_1px_var(--color-accent)]";
+      return "dark:border-accent border-accent/60 dark:bg-accent-bg/40 bg-accent/30 shadow-[0_0_0_1px_var(--color-accent)]";
     }
     if (courseId === selectedId) {
       if (isElective) return "border-elective bg-elective-bg shadow-[0_0_0_1px_var(--color-elective)] ring-2 ring-elective";
-      return "border-accent bg-accent-bg/30 shadow-[0_0_0_1px_var(--color-accent)] ring-2 ring-accent";
+      return "border-accent/80 bg-accent-bg/20 bg-accent/20 shadow-[0_0_0_1px_var(--color-accent)] ring-1 ring-accent";
     }
-    if (highlighted.prereqs.includes(courseId)) return "border-prereq bg-prereq/20 shadow-[0_0_0_1px_var(--color-prereq)]";
+    if (highlighted.prereqs.includes(courseId)) return "border-prereq dark:border-prereq-dark bg-prereq/40 dark:bg-prereq-dark/20 shadow-[0_0_0_1px_var(--color-prereq)]";
     if (highlighted.dependents.includes(courseId)) return "border-dependent bg-dependent/20 shadow-[0_0_0_1px_var(--color-dependent)]";
     return "border-border/30 dark:border-border-dark/30 opacity-40";
   };
@@ -115,9 +115,9 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
           const courses = getSemesterCourses(sem);
           const isOpen = mobileOpenSems.has(sem);
           return (
-            <div key={`mobile-${sem}`} className="border border-border/30 dark:border-border-dark/30 rounded-xl overflow-hidden">
+            <div key={`mobile-${sem}`} className="border-border dark:border-border-dark/30 rounded-xl overflow-hidden">
               <button
-                className="w-full px-4 py-3 flex items-center justify-between bg-card/50 dark:bg-card-dark/50 text-left"
+                className="w-full py-3 flex items-center justify-between bg-card/50 dark:bg-card-dark/50 text-left"
                 onClick={() => toggleMobileSem(sem)}
               >
                 <div>
@@ -132,13 +132,13 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
                 </svg>
               </button>
               {isOpen && (
-                <div className="border-t border-border/30 dark:border-border-dark/30 divide-y divide-border/30 dark:divide-border-dark/30">
+                <div className="border-t border-border pl-3 lg:pl-0 py-2 lg:py-0 dark:border-border-dark/30 divide-y divide-border dark:divide-border-dark/30">
                   {courses.map((course) => {
                     const isElective = !course.isCore;
                     return (
                       <div
                         key={course.id}
-                        className={`p-3 transition-all duration-150 cursor-pointer ${getCellClass(course.id, isElective)}`}
+                        className={`lg:pl-0 transition-all duration-150 cursor-pointer ${getCellClass(course.id, isElective)}`}
                         onMouseEnter={() => setHoveredId(course.id)}
                         onMouseLeave={() => setHoveredId(null)}
                         onClick={() => handleClick(course)}
@@ -232,7 +232,7 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
       <div className="mx-auto bg-white/90 dark:bg-bg-dark/90 backdrop-blur-sm border-t border-border/30 dark:border-border-dark/30 px-4 py-3 z-20">
         <div className="flex flex-wrap pt-4 items-center justify-center gap-4 text-sm text-text dark:text-text-dark">
           <div className="flex items-center gap-2 whitespace-nowrap">
-            <div className="w-5 h-5 rounded border-2 border-prereq bg-prereq/20 shadow-[0_0_0_1px_var(--color-prereq)]" />
+            <div className="w-5 h-5 rounded border-2 border-prereq dark:border-prereq-dark bg-prereq/10 shadow-[0_0_0_1px_var(--color-prereq)]" />
             <span className="font-medium">Prerequisites</span>
           </div>
           <div className="flex items-center gap-2 whitespace-nowrap">

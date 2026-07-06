@@ -49,14 +49,14 @@ export function CourseDescription({ course }: CourseDescriptionProps) {
       {prereqCourses.length > 0 && (
         <div className="mt-6">
           <h3 className="font-medium text-text-heading dark:text-text-heading-dark mb-3 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-prereq" />
+            <span className="w-2 h-2 rounded-full bg-prereq dark:bg-prereq-dark" />
             Prerequisites ({prereqCourses.length})
           </h3>
           <div className="flex flex-wrap gap-2">
             {prereqCourses.map((pc) => (
               <span
                 key={pc.id}
-                className="px-3 py-1.5 text-sm font-mono border-prereq bg-prereq/20 shadow-[0_0_0_1px_var(--color-prereq)] border rounded-lg text-prereq hover:bg-prereq/30 transition-colors cursor-default"
+                className="px-3 py-1.5 text-sm font-mono border-prereq dark:border-prereq-dark dark:bg-prereq-dark/10 bg-prereq-dark/5 shadow-[0_0_0_1px_var(--color-prereq)] border rounded-lg text-prereq hover:bg-prereq/15 transition-colors cursor-default"
               >
                 {pc.code} — {pc.name}
               </span>
@@ -75,7 +75,7 @@ export function CourseDescription({ course }: CourseDescriptionProps) {
             {dependentCourses.map((dc) => (
               <span
                 key={dc.id}
-                className="px-3 py-1.5 text-sm font-mono bg-dependent/10 border border-dependent/30 rounded-lg shadow-[0_0_0_1px_var(--color-dependent)] text-dependent hover:bg-dependent/20 transition-colors cursor-default"
+                className="px-3 py-1.5 text-sm font-mono bg-dependent/10 border border-dependent/30 rounded-lg shadow-[0_0_0_1px_var(--color-dependent)] text-dependent-dark/80 dark:text-dependent hover:bg-dependent/20 transition-colors cursor-default"
               >
                 {dc.code} — {dc.name}
               </span>
