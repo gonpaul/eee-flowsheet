@@ -28,3 +28,12 @@ export interface Semester {
   total_courses: number;
   total_credits: number;
 }
+
+export interface BigPicture {
+  courseCode: string;
+  takeaway: string;
+  mainTopics: string[];
+  whyMatters: string;
+  illustration?: string;
+  illustrationAlt?: string;
+}

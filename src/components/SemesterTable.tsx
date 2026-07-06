@@ -26,7 +26,12 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
     const virtual: Record<number, Course[]> = {};
     semesters.forEach((sem) => {
       const electives: Course[] = [];
+      const courses = coursesBySemester[sem.number];
       for (let i = 0; i < sem.elective_qty; i++) {
+        const electives_desc = sem.elective_courses.map((ec) => {
+          const course = courses?.find(c => c.code === ec);
+          return course ? `\n\n${course.name} (${ec})\n${course.description}` : `\n${ec}`
+        }).join('')
         electives.push({
           id: `elective-${sem.number}-${i}`,
           code: `ELECTIVE ${i + 1}`,
@@ -36,7 +41,7 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
           prerequisites: [],
           isCore: false,
           category: "faculty_elective",
-          description: `Choose one elective from available options for Semester ${sem.number}. Available electives: ${sem.elective_courses.join(", ")}. Consult your academic advisor for prerequisites and registration.`,
+          description: `Choose one elective from available options for Semester ${sem.number}.\n\nAvailable electives: ${electives_desc}.\n\nConsult your academic advisor for prerequisites and registration.`,
         });
       }
       virtual[sem.number] = electives;

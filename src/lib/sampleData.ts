@@ -458,7 +458,7 @@ export const sampleCourses: Course[] = [
     name: "Pre-Senior Design Project",
     semester: 7,
     credits: 5,
-    prerequisites: ["eee1", "eee2", "eee3", "eee4", "eee5", "eee6", "eee7", "eee8", "eee9", "eee10"],
+    prerequisites: ["eee11", "eee13"],
     isCore: true,
     category: "specialty_mandatory",
     description: "Capstone project phase 1: project definition, research, design methodology, simulation, and preliminary implementation."
