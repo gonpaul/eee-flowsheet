@@ -3,10 +3,29 @@ import type { Course } from "../types";
 import { CourseGraph } from "../lib/graph";
 import { sampleCourses, semesters } from "../lib/sampleData";
 
+function getYearName(sem: number): string {
+  if (sem <= 2) return "Freshman";
+  if (sem <= 4) return "Sophomore";
+  if (sem <= 6) return "Junior";
+  return "Senior";
+}
+
+const SEMESTER_NAMES: Record<number, string> = {
+  1: "1st Semester",
+  2: "2nd Semester",
+  3: "3rd Semester",
+  4: "4th Semester",
+  5: "5th Semester",
+  6: "6th Semester",
+  7: "7th Semester",
+  8: "8th Semester",
+};
+
 export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Course | null) => void }) {
   const graph = useMemo(() => new CourseGraph(sampleCourses), []);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mobileOpenSems, setMobileOpenSems] = useState<Set<number>>(new Set());
 
   const highlighted = hoveredId ? graph.getHighlighted(hoveredId) : { prereqs: [], dependents: [] };
 
@@ -21,7 +40,6 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
 
   const semesterNumbers = Array.from({ length: 8 }, (_, i) => i + 1);
 
-  // Create virtual courses for electives
   const electiveVirtualCourses: Record<number, Course[]> = useMemo(() => {
     const virtual: Record<number, Course[]> = {};
     semesters.forEach((sem) => {
@@ -47,7 +65,7 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
       virtual[sem.number] = electives;
     });
     return virtual;
-  }, []);
+  }, [coursesBySemester]);
 
   const getCellClass = (courseId: string, isElective: boolean) => {
     if (!hoveredId && !selectedId) {
@@ -80,10 +98,75 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
 
   const maxRows = Math.max(...semesters.map((sem) => getSemesterCourses(sem.number).length));
 
+  const toggleMobileSem = (sem: number) => {
+    setMobileOpenSems((prev) => {
+      const next = new Set(prev);
+      if (next.has(sem)) next.delete(sem);
+      else next.add(sem);
+      return next;
+    });
+  };
+
   return (
     <>
-      <div className="overflow-x-hidden pb-4">
-        <div className="grid grid-cols-[repeat(8,minmax(170px,1fr))] gap-1">
+      {/* Mobile: collapsible semester list */}
+      <div className="block md:hidden pb-4 space-y-2">
+        {semesterNumbers.map((sem) => {
+          const courses = getSemesterCourses(sem);
+          const isOpen = mobileOpenSems.has(sem);
+          return (
+            <div key={`mobile-${sem}`} className="border border-border/30 dark:border-border-dark/30 rounded-xl overflow-hidden">
+              <button
+                className="w-full px-4 py-3 flex items-center justify-between bg-card/50 dark:bg-card-dark/50 text-left"
+                onClick={() => toggleMobileSem(sem)}
+              >
+                <div>
+                  <div className="text-sm font-semibold text-text-heading dark:text-text-heading-dark">{getYearName(sem)}</div>
+                  <div className="text-xs text-text dark:text-text-dark opacity-70">{SEMESTER_NAMES[sem]}</div>
+                </div>
+                <svg
+                  className={`w-5 h-5 text-text dark:text-text-dark transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {isOpen && (
+                <div className="border-t border-border/30 dark:border-border-dark/30 divide-y divide-border/30 dark:divide-border-dark/30">
+                  {courses.map((course) => {
+                    const isElective = !course.isCore;
+                    return (
+                      <div
+                        key={course.id}
+                        className={`p-3 transition-all duration-150 cursor-pointer ${getCellClass(course.id, isElective)}`}
+                        onMouseEnter={() => setHoveredId(course.id)}
+                        onMouseLeave={() => setHoveredId(null)}
+                        onClick={() => handleClick(course)}
+                      >
+                        <div className="font-mono font-medium text-sm text-text-heading dark:text-text-heading-dark mb-0.5">
+                          {isElective && (course.id === hoveredId || course.id === selectedId) ? (
+                            <span className="text-elective dark:text-elective-dark">{course.code}</span>
+                          ) : (
+                            course.code
+                          )}
+                        </div>
+                        <div className="text-xs text-text dark:text-text-dark leading-snug break-words">
+                          {!isElective ? course.name : ""}
+                        </div>
+                        <div className="text-[11px] text-text dark:text-text-dark opacity-60 mt-1">{course.credits} credits</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Tablet + Desktop: horizontal scroll grid */}
+      <div className="hidden md:block overflow-x-auto pb-4">
+        <div className="grid grid-cols-[repeat(8,minmax(170px,1fr))] gap-1 min-w-[1360px]">
           {/* Year header row */}
           <div className="col-span-2 px-3 py-2 text-center font-semibold text-text-heading dark:text-text-heading-dark border-b border-border/30 dark:border-border-dark/30 sticky top-0 z-20 bg-white/90 dark:bg-bg-dark/90 backdrop-blur-sm">
             Freshman
@@ -135,15 +218,7 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
                         <div className="text-text dark:text-text-dark text-sm leading-snug wrap-break-word">
                           {!isElective ? course.name : ""}
                         </div>
-                        {/* {isElective && (course.id === hoveredId || course.id === selectedId) && (
-                          <div className="text-xs text-elective dark:text-elective-dark mt-1 font-medium">
-                            Elective Slot
-                          </div>
-                        )} */}
                       </div>
-                      {/* <div className="text-xs text-text dark:text-text-dark opacity-70">
-                        {course.credits} credits
-                      </div> */}
                     </div>
                   )}
                 </div>
@@ -153,11 +228,8 @@ export function SemesterTable({ onCourseSelect }: { onCourseSelect: (course: Cou
         </div>
       </div>
 
-      {/* Legend - fixed bottom bar */}
-      <div
-        className="mx-auto max-w-[calc(8*200px+7*4px)] bg-white/90 dark:bg-bg-dark/90 backdrop-blur-sm border-t border-border/30 dark:border-border-dark/30 px-4 py-3 z-20"
-        style={{ maxWidth: "calc(8*200px + 7*4px)" }}
-      >
+      {/* Legend */}
+      <div className="mx-auto bg-white/90 dark:bg-bg-dark/90 backdrop-blur-sm border-t border-border/30 dark:border-border-dark/30 px-4 py-3 z-20">
         <div className="flex flex-wrap pt-4 items-center justify-center gap-4 text-sm text-text dark:text-text-dark">
           <div className="flex items-center gap-2 whitespace-nowrap">
             <div className="w-5 h-5 rounded border-2 border-prereq bg-prereq/20 shadow-[0_0_0_1px_var(--color-prereq)]" />
